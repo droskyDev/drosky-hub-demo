@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CalendarDays, Check, Crown, Gift, LayoutDashboard, Plus, ShieldCheck, Store, Tag, Users, X } from 'lucide-react'
+import { CalendarDays, Check, Crown, Gift, Plus, Store, Users, X } from 'lucide-react'
 import type { Business } from './types'
 import './WorkspaceViews.css'
 
