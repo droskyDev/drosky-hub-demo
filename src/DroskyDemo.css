@@ -27,3 +27,19 @@
 @media print{.dh-modebar,.dh-sidebar,.dh-topbar,.dh-page-heading,.dh-order-products,.dh-toast{display:none!important}.drosky-demo,.dh-shell,.dh-main,.dh-page{background:#fff;display:block;padding:0}.dh-panel{border:0}.dh-order-lines,.dh-order-total{color:#000}}
 
 .dh-inline-select{border:1px solid var(--line);border-radius:7px;background:#fff;padding:7px 9px;color:var(--ink);font-size:10px;max-width:170px}
+
+.dh-permission-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dh-permission-grid label{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid var(--line);border-radius:8px;font-size:10px;color:#596174;min-width:0}
+.dh-permission-grid label input[type=checkbox]{accent-color:var(--purple);flex-shrink:0}
+.dh-permission-grid label span{flex:1}
+.dh-price-mini{width:72px;min-width:0;border:1px solid var(--line);border-radius:6px;padding:5px;font-size:9px}
+.dh-request-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.dh-request-row>div{flex:1}.dh-request-row b{font-size:11px}.dh-request-row p{font-size:10px;color:#687082;margin:4px 0}.dh-request-row small{font-size:9px;color:var(--muted)}
+.dh-customer-main .dh-customer-welcome p{line-height:1.6}
+.dh-customer-main .dh-panel p svg{vertical-align:middle;margin-right:7px;color:var(--purple)}
+.dh-modal .dh-panel{margin-top:15px;margin-bottom:5px;padding:13px}
+.dh-modal .dh-panel header{margin-bottom:10px}
+.dh-modal .dh-panel h2{font-size:12px}
+.dh-modal .dh-modal-actions{margin-top:18px}
+.dh-plan-card .dh-muted{min-height:35px}
+@media(max-width:650px){.dh-permission-grid{grid-template-columns:1fr}.dh-permission-grid label{padding:8px}.dh-price-mini{width:65px}.dh-request-row{align-items:flex-start;flex-wrap:wrap}.dh-request-row>div{flex-basis:100%}.dh-request-row .dh-btn{font-size:9px}}
