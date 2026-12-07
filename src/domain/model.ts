@@ -28,7 +28,7 @@ export interface Business {
   status: BusinessStatus
   timezone: string
   address?: string
-  brand: { logo_url?: string; cover_url?: string; primary_color: string }
+  brand: { logo_url?: string; cover_url?: string; primary_color: string; secondary_color?: string; background_color?: string; text_color?: string; design_notes?: string; status: 'not_started' | 'requested' | 'in_review' | 'published' }
   public_page: { slug: string; custom_domain?: string; domain_status: 'drosky_subdomain' | 'custom_pending' | 'custom_active' }
   social: { instagram?: string; facebook?: string; tiktok?: string; whatsapp?: string; website?: string }
   business_hours: BusinessHours[]
@@ -217,6 +217,7 @@ export interface BusinessChangeRequest {
   requested_by: string
   category: 'catalog_photos' | 'catalog_content' | 'branding' | 'social_management' | 'other'
   description: string
+  brand_proposal?: { logo_file_id?: string; primary_color: string; secondary_color?: string; background_color?: string; text_color?: string; design_notes?: string }
   status: 'pending' | 'in_review' | 'completed' | 'rejected'
   created_at: string
 }
