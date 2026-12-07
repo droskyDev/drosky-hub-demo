@@ -16,7 +16,7 @@ type Promotion = { id:string; name:string; businessId:string; detail:string; sta
 type Request = { id:string; businessId:string; title:string; category:string; detail:string; status:'Pendiente'|'En revisión'|'Completada'|'Rechazada'; date:string }
 
 const nav: {label:Section; icon:any}[] = [
-  {label:'Resumen',icon:LayoutDashboard},{label:'Negocios',icon:Store},{label:'Citas',icon:CalendarDays},
+  {label:'Resumen',icon:LayoutDashboard},{label:'Negocios',icon:Store},
   {label:'Clientes',icon:Users},{label:'Catálogo',icon:Package},{label:'Promociones',icon:Tag},
   {label:'Lealtad',icon:WalletCards},{label:'Solicitudes',icon:ClipboardList},{label:'Analítica',icon:Activity}
 ]
