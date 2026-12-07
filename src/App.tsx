@@ -7,7 +7,8 @@ import {
 } from 'lucide-react'
 import { appointments as seedAppointments, businesses as seedBusinesses } from './data/demo'
 import type { Appointment, Business, BusinessType, AppointmentStatus } from './types'
-import { BusinessWorkspace, PlansManager } from './WorkspaceViews'
+import { BusinessWorkspaceV2 } from './BusinessWorkspaceV2'
+import { PlansManager } from './WorkspaceViews'
 
 type Section = 'Resumen' | 'Negocios' | 'Citas' | 'Clientes' | 'Catálogo' | 'Promociones' | 'Lealtad' | 'Solicitudes' | 'Analítica' | 'Configuración'
 type Customer = { id:string; name:string; email:string; phone:string; businessId:string; visits:number; points:number }
@@ -114,7 +115,7 @@ export default function App() {
     {section==='Configuración'&&<section className="panel settings-panel"><div className="section-empty-icon"><ShieldCheck/></div><Heading title="Configuración de plataforma" subtitle="Preferencias generales de Drosky Hub."/><div className="settings-row"><div><strong>Acceso de negocios</strong><p>El alta y configuración maestra son controladas por el superadministrador.</p></div><Status value="Control exclusivo"/></div><div className="settings-row"><div><strong>Persistencia de la demo</strong><p>Los cambios se guardan en el almacenamiento local de este navegador.</p></div><Status value="En dispositivo"/></div><button className="secondary-button" onClick={()=>{if(confirm('Esto borrará los cambios de prueba guardados en este iPhone. ¿Continuar?')){Object.keys(localStorage).filter(k=>k.startsWith('drosky:')).forEach(k=>localStorage.removeItem(k));location.reload()}}}>Restablecer datos de demostración</button></section>}
     </div><footer className="footer"><span>© 2026 Drosky Hub</span><span>Hecho para hacer crecer negocios ♥</span><span>v0.2.0 · Demo local</span></footer>
   </main>
-  {businessWorkspaceOpen&&<BusinessWorkspace businesses={businesses} onClose={()=>setBusinessWorkspaceOpen(false)}/>}
+  {businessWorkspaceOpen&&<BusinessWorkspaceV2 businesses={businesses} onClose={()=>setBusinessWorkspaceOpen(false)}/>}
   {plansOpen&&<PlansManager businesses={businesses} onClose={()=>setPlansOpen(false)}/>}
   {modal&&<div className="business-modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)closeModal()}}><form className="business-modal" onSubmit={save}><div className="business-modal-heading"><div><span className="eyebrow">DROSKY HUB · DEMO</span><h2>{modal.id?'Editar':'Crear'} {modal.kind==='business'?'negocio':modal.kind==='customer'?'cliente':modal.kind==='service'?'servicio':modal.kind==='promotion'?'promoción':modal.kind==='request'?'solicitud':'cita'}</h2><p>Los cambios se guardan solo en este dispositivo.</p></div><button type="button" className="icon-button" onClick={closeModal}><X size={18}/></button></div>
   {modal.kind==='business'&&<><Field label="Nombre comercial" value={form.name||''} onChange={v=>setForm({...form,name:v})} required/><SelectField label="Tipo de negocio" value={form.type||'Cafetería'} onChange={v=>setForm({...form,type:v})} options={['Cafetería','Restaurante','Barbería','Estética','Servicios con citas','Otro']}/><Field label="Correo del propietario" value={form.ownerEmail||''} onChange={v=>setForm({...form,ownerEmail:v})} type="email"/><Field label="Color de identidad" value={form.accent||'#7868e8'} onChange={v=>setForm({...form,accent:v})} type="color"/>{modal.id&&<SelectField label="Estado" value={form.status||'En configuración'} onChange={v=>setForm({...form,status:v})} options={['Activo','En configuración','Suspendido']}/>}<p className="business-modal-note"><ShieldCheck size={15}/> El alta y la activación son controladas por ti como superadministrador.</p></>}
