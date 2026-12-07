@@ -1,5 +1,5 @@
-import DroskyDemo from './DroskyDemo'
+import DroskyNextDemo from './DroskyNextDemo'
 
 export default function App() {
-  return <DroskyDemo />
+  return <DroskyNextDemo />
 }
