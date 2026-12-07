@@ -43,3 +43,19 @@
 .dh-modal .dh-modal-actions{margin-top:18px}
 .dh-plan-card .dh-muted{min-height:35px}
 @media(max-width:650px){.dh-permission-grid{grid-template-columns:1fr}.dh-permission-grid label{padding:8px}.dh-price-mini{width:65px}.dh-request-row{align-items:flex-start;flex-wrap:wrap}.dh-request-row>div{flex-basis:100%}.dh-request-row .dh-btn{font-size:9px}}
+
+/* Business identity proposal and public brand presentation */
+.dh-brand-editor{display:flex;flex-direction:column;gap:16px}
+.dh-brand-preview{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid var(--line);border-radius:14px;min-height:112px}
+.dh-brand-preview>img,.dh-brand-preview .dh-brand-placeholder{width:64px;height:64px;object-fit:contain;border-radius:14px;background:#fff;display:grid;place-items:center;flex-shrink:0}
+.dh-brand-placeholder{font-size:26px;font-weight:800;color:#64748b}
+.dh-brand-preview>div:nth-child(2){flex:1;min-width:0}
+.dh-brand-preview small{font-size:8px;letter-spacing:.12em;opacity:.7}
+.dh-brand-preview h2{font-size:18px;margin:5px 0}
+.dh-brand-preview p{font-size:10px;margin:0;opacity:.75}
+.dh-brand-swatches{display:flex;gap:5px}
+.dh-brand-swatches i{width:17px;height:17px;border-radius:50%;border:1px solid #0002}
+.dh-brand-editor input[type=color]{height:42px;width:100%;padding:4px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.dh-brand-editor input[type=file]{font-size:10px;max-width:100%}
+.dh-customer-logo{width:76px;height:76px;object-fit:contain;background:#fff;border-radius:20px;padding:8px;margin-bottom:10px;box-shadow:0 8px 28px #0002}
+@media(max-width:650px){.dh-brand-preview{align-items:flex-start;flex-wrap:wrap}.dh-brand-preview>div:nth-child(2){flex-basis:calc(100% - 82px)}.dh-brand-swatches{width:100%;padding-left:2px}.dh-brand-editor .dh-row-actions{flex-wrap:wrap}.dh-brand-editor .dh-row-actions button{flex:1}}
