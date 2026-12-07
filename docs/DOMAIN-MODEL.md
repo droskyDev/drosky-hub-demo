@@ -20,9 +20,10 @@ El rubro recomienda módulos iniciales; no impone el paquete. El superadministra
 - Cambios administrativos de módulos sin tener que cambiar el plan base.
 - Registro manual de pagos recibidos por suscripciones, próxima fecha de facturación e historial.
 - Costos propios de Drosky: hosting, base de datos, almacenamiento, dominios, correo, mensajería y herramientas.
-- Solicitudes de negocios para soporte de catálogo, fotos, diseño, redes y otros servicios.
+- Solicitudes de negocios para soporte de catálogo, fotos, diseño, redes y otros servicios. Cada negocio puede enviar su logo, colores preferidos y referencias; Drosky revisa y publica la identidad visual final.
 
 ## Workspace del negocio
+- Identidad visual por negocio: logo, colores principales/secundarios, fondo, texto y referencias de estilo. El negocio envía una propuesta y Drosky la revisa, implementa y publica; la página pública muestra la identidad aprobada.
 - Catálogo con plantillas iniciales y personalización libre.
 - Pedidos, mesas, cuentas y tickets para negocios de comida.
 - Citas y agenda para servicios.
