@@ -34,7 +34,8 @@ type Promo={id:string;businessId:string;name:string;detail:string;status:string;
 type Client={id:string;businessId:string;name:string;phone:string;email:string;visits:number;points:number}
 type Payment={id:string;businessId:string;amount:number;date:string;period:string;method:string}
 type Expense={id:string;name:string;provider:string;category:string;amount:number;frequency:string;due:string;paid:boolean}
-type CashClosing={id:string;date:string;tickets:number;total:number}\ntype BrandRequest={logoData:string;primary:string;secondary:string;background:string;text:string;notes:string}
+type CashClosing={id:string;date:string;tickets:number;total:number}
+type BrandRequest={logoData:string;primary:string;secondary:string;background:string;text:string;notes:string}
 const uid=(p='ID')=>p+'-'+Math.random().toString(36).slice(2,7).toUpperCase()
 const mx=(n:number)=>new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0}).format(n||0)
 const today=()=>new Date().toISOString().slice(0,10)
