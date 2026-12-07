@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
+import type { ReactNode, ComponentType } from 'react'
 import {
   Activity, ArrowDownRight, ArrowUpRight, Bell, CalendarDays, Check, CheckCircle2,
-  ChevronDown, ChevronRight, Clock3, Coffee, CreditCard, ExternalLink, Eye, Gift,
-  Globe2, LayoutDashboard, LogOut, Menu, MoreHorizontal, Package, Pencil, Plus,
-  Printer, Search, Settings, ShieldCheck, ShoppingBag, Store, Tag, Trash2, Users,
-  Wallet, X, Scissors, Sparkles, ChartNoAxesCombined, Receipt, ImagePlus, CircleDollarSign
+  ChevronRight, Clock3, Coffee, CreditCard, ExternalLink, Eye, Gift,
+  Globe2, LayoutDashboard, MoreHorizontal, Package, Pencil, Plus,
+  Printer, Search, Settings, ShieldCheck, Store, Tag, Trash2, Users,
+  Wallet, X, Sparkles, ChartNoAxesCombined, Receipt, ImagePlus, CircleDollarSign
 } from 'lucide-react'
 import './DroskyDemo.css'
 
@@ -67,7 +68,7 @@ function useSaved<T,>(key:string,initial:T){const [value,setValue]=useState<T>((
 function id(prefix:string){return prefix+Math.random().toString(36).slice(2,7).toUpperCase()}
 function dateLabel(s:string){return new Date(s+'T12:00:00').toLocaleDateString('es-MX',{day:'2-digit',month:'short',year:'numeric'})}
 function StatusPill({value}:{value:string}){const cls=value==='Activo'||value==='Pagado'||value==='Confirmada'||value==='Completada'?'good':value==='Pendiente'||value==='En configuración'||value==='Programada'?'warn':'muted';return <span className={'dh-status '+cls}>{value}</span>}
-function Field({label,children}:{label:string;children:React.ReactNode}){return <label className="dh-field"><span>{label}</span>{children}</label>}
+function Field({label,children}:{label:string;children:ReactNode}){return <label className="dh-field"><span>{label}</span>{children}</label>}
 function Button({children,onClick,kind='secondary'}:{children:React.ReactNode;onClick:()=>void;kind?:'primary'|'secondary'|'ghost'}){return <button className={'dh-btn '+kind} onClick={onClick}>{children}</button>}
 function Modal({title,close,children}:{title:string;close:()=>void;children:React.ReactNode}){return <div className="dh-modal-backdrop" onClick={close}><section className="dh-modal" onClick={e=>e.stopPropagation()}><header><div><small>DROSKY HUB</small><h2>{title}</h2></div><button className="dh-icon-btn" onClick={close}><X size={18}/></button></header>{children}</section></div>}
 
@@ -105,15 +106,12 @@ export default function DroskyDemo(){
  const currentPromos=promos.filter(x=>x.businessId===businessId)
  const currentOrders=orders[businessId]||[]
  const currentLoyalty=loyalty[businessId]||{mode:'visits' as const,goal:10,reward:'Producto gratis',earnRate:10,enabled:true}
- const filteredAppointments=appointments.filter(x=>(businessId==='all'||x.businessId===businessId)&&[x.customer,x.service,x.email].join(' ').toLowerCase().includes(search.toLowerCase()))
  const totalExpenses=expenses.reduce((n,x)=>n+x.amount,0)
  const monthRevenue=payments.filter(x=>x.date.slice(0,7)==='2026-12').reduce((n,x)=>n+x.amount,0)
- const activeModules=(b:Business)=>plans.find(p=>p.name===b.plan)?.modules||['Página pública']
- const hasModule=(m:string)=>activeModules(business).includes(m)
  const notify=(s:string)=>{setNotice(s);window.setTimeout(()=>setNotice(''),2600)}
  useEffect(()=>{const timer=window.setInterval(()=>{const now=new Date();setAppointments(old=>old.map(a=>{if(a.status!=='Confirmada')return a;const dt=new Date(a.date+'T'+a.time+':00');return dt<now?{...a,status:'Completada'}:a}))},30000);return()=>window.clearInterval(timer)},[setAppointments])
- const navAdmin=[['Resumen',LayoutDashboard],['Negocios',Store],['Planes y módulos',Package],['Suscripciones',CreditCard],['Ingresos',Wallet],['Gastos e infraestructura',Activity],['Citas',CalendarDays],['Clientes',Users],['Solicitudes',Bell],['Analítica',ChartNoAxesCombined]]
- const navBusiness=[['Inicio',LayoutDashboard],['Citas y reservas',CalendarDays],['Clientes',Users],['Menús y catálogos',Package],['Lealtad',Gift],['Promociones',Tag],['Horarios',Clock3],['Pedidos y cuentas',Receipt],['Mi página',Globe2],['Configuración',Settings]]
+ const navAdmin: [string, ComponentType<any>][]=[['Resumen',LayoutDashboard],['Negocios',Store],['Planes y módulos',Package],['Suscripciones',CreditCard],['Ingresos',Wallet],['Gastos e infraestructura',Activity],['Citas',CalendarDays],['Clientes',Users],['Solicitudes',Bell],['Analítica',ChartNoAxesCombined]]
+ const navBusiness: [string, ComponentType<any>][]=[['Inicio',LayoutDashboard],['Citas y reservas',CalendarDays],['Clientes',Users],['Menús y catálogos',Package],['Lealtad',Gift],['Promociones',Tag],['Horarios',Clock3],['Pedidos y cuentas',Receipt],['Mi página',Globe2],['Configuración',Settings]]
  const changeAppt=(a:Appt,status:Status)=>{setAppointments(old=>old.map(x=>x.id===a.id?{...x,status}:x));notify('Cita actualizada en la demo.')}
  const saveAppointment=()=>{if(!appointmentEdit)return;setAppointments(old=>old.map(x=>x.id===appointmentEdit.id?appointmentEdit:x));setAppointmentEdit(null);notify('Cita editada.')}
  const saveCatalogItem=()=>{const item:CatalogItem={id:draft.id||id('IT'),businessId,name:draft.name||'Nuevo elemento',category:draft.category||'General',description:draft.description||'',price:Number(draft.price||0),duration:Number(draft.duration||0),kind:draft.kind||'Producto',active:true};setCatalog(old=>draft.id?old.map(x=>x.id===draft.id?item:x):[...old,item]);setModal('');setDraft({});notify('Catálogo actualizado.')}
